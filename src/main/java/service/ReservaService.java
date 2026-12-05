@@ -5,6 +5,8 @@ import repository.ReservaRepository;
 
 public class ReservaService {
 
+    public static final String MSG_REGISTRO_EXITOSO = "El registro ha sido exitoso";
+
     private final ReservaRepository reservaRepository;
 
     public ReservaService(ReservaRepository reservaRepository) {
@@ -13,6 +15,6 @@ public class ReservaService {
 
     public String registrar(Reserva reserva) {
         reservaRepository.save(reserva);
-        return "El registro ha sido exitoso";
+        return MSG_REGISTRO_EXITOSO;
     }
 }
