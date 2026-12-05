@@ -7,6 +7,7 @@ public class ReservaService {
 
     public static final String MSG_REGISTRO_EXITOSO = "El registro ha sido exitoso";
     public static final String MSG_HABITACION_INVALIDA = "Ingrese una habitación valida";
+    public static final String MSG_NOMBRE_INVALIDO = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
 
     private final ReservaRepository reservaRepository;
 
@@ -15,8 +16,11 @@ public class ReservaService {
     }
 
     public String registrar(Reserva reserva) {
-        if (!reserva.getNumeroHabitación().matches("[1-3][0-9]{2}]")) {
+        if (!reserva.getNumeroHabitación().matches("[1-3][0-9]{2}")) {
             return MSG_HABITACION_INVALIDA;
+        }
+        if (reserva.getNombreCliente().chars().filter(Character::isLetter).count() < 4) {
+            return MSG_NOMBRE_INVALIDO;
         }
         reservaRepository.save(reserva);
         return MSG_REGISTRO_EXITOSO;
