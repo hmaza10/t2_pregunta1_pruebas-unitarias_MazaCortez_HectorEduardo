@@ -4,18 +4,18 @@ import java.time.LocalDate;
 
 public class Reserva {
 
-    private String numeroHabitación;
+    private String numeroHabitacion;
     private String nombreCliente;
     private LocalDate fechaReserva;
 
-    public Reserva(String numeroHabitación, String nombreCliente, LocalDate fechaReserva) {
-        this.numeroHabitación = numeroHabitación;
+    public Reserva(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        this.numeroHabitacion = numeroHabitacion;
         this.nombreCliente = nombreCliente;
         this.fechaReserva = fechaReserva;
     }
 
-    public String getNumeroHabitación() {
-        return numeroHabitación;
+    public String getNumeroHabitacion() {
+        return numeroHabitacion;
     }
 
     public String getNombreCliente() {

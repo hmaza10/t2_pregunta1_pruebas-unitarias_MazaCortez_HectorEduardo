@@ -20,11 +20,10 @@ public class ReservaService {
     }
 
     public String registrar(Reserva reserva) {
-        if (reserva.getNumeroHabitación().isBlank() || reserva.getNombreCliente().isBlank()
-        || reserva.getFechaReserva() == null) {
+        if (hayCamposVacios(reserva)) {
             return MSG_CAMPOS_VACIOS;
         }
-        if (!reserva.getNumeroHabitación().matches("[1-3][0-9]{2}")) {
+        if (!reserva.getNumeroHabitacion().matches("[1-3][0-9]{2}")) {
             return MSG_HABITACION_INVALIDA;
         }
         if (!esNombreValido(reserva.getNombreCliente())) {
@@ -35,6 +34,12 @@ public class ReservaService {
         }
         reservaRepository.save(reserva);
         return MSG_REGISTRO_EXITOSO;
+    }
+
+    private boolean hayCamposVacios(Reserva reserva) {
+        return reserva.getNumeroHabitacion() == null || reserva.getNumeroHabitacion().isBlank()
+                || reserva.getNombreCliente() == null || reserva.getNombreCliente().isBlank()
+                || reserva.getFechaReserva() == null;
     }
 
     private boolean esNombreValido(String nombreCliente) {
