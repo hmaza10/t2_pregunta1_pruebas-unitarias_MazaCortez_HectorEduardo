@@ -12,6 +12,7 @@ public class ReservaService {
     }
 
     public String registrar(Reserva reserva) {
-        return null;
+        reservaRepository.save(reserva);
+        return "El registro ha sido exitoso";
     }
 }
