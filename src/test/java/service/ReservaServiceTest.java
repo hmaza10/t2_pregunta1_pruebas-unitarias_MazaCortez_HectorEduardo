@@ -49,4 +49,14 @@ public class ReservaServiceTest {
         assertEquals("Ingrese una habitación valida", resultado);
         verify(reservaRepository, never()).save(any());
     }
+
+    @Test
+    void shouldReturnErrorMessageWhenClientNameIsTooShort() {
+        Reserva reservaInvalida = new Reserva("101", "Ana", LocalDate.now().plusDays(1));
+
+        String resultado = reservaService.registrar(reservaInvalida);
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+        verify(reservaRepository, never()).save(any());
+    }
 }
