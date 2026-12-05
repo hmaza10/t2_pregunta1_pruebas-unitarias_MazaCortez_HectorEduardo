@@ -69,4 +69,14 @@ public class ReservaServiceTest {
         assertEquals("Debe ingresar una fecha valida", resultado);
         verify(reservaRepository, never()).save(any());
     }
+
+    @Test
+    void shouldReturnErrorMessageWhenAnyFieldIsBlank() {
+        Reserva reservaEnBlanco = new Reserva("101", "", LocalDate.now().plusDays(1));
+
+        String resultado = reservaService.registrar(reservaEnBlanco);
+
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+        verify(reservaRepository, never()).save(any());
+    }
 }
