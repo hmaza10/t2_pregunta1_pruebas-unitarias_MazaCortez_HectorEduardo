@@ -3,11 +3,14 @@ package service;
 import modelo.Reserva;
 import repository.ReservaRepository;
 
+import java.time.LocalDate;
+
 public class ReservaService {
 
     public static final String MSG_REGISTRO_EXITOSO = "El registro ha sido exitoso";
     public static final String MSG_HABITACION_INVALIDA = "Ingrese una habitación valida";
     public static final String MSG_NOMBRE_INVALIDO = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+    public static final String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
 
     private final ReservaRepository reservaRepository;
 
@@ -21,6 +24,9 @@ public class ReservaService {
         }
         if (!esNombreValido(reserva.getNombreCliente())) {
             return MSG_NOMBRE_INVALIDO;
+        }
+        if (!reserva.getFechaReserva().isAfter(LocalDate.now())) {
+            return MSG_FECHA_INVALIDA;
         }
         reservaRepository.save(reserva);
         return MSG_REGISTRO_EXITOSO;
