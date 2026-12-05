@@ -19,10 +19,14 @@ public class ReservaService {
         if (!reserva.getNumeroHabitación().matches("[1-3][0-9]{2}")) {
             return MSG_HABITACION_INVALIDA;
         }
-        if (reserva.getNombreCliente().chars().filter(Character::isLetter).count() < 4) {
+        if (!esNombreValido(reserva.getNombreCliente())) {
             return MSG_NOMBRE_INVALIDO;
         }
         reservaRepository.save(reserva);
         return MSG_REGISTRO_EXITOSO;
+    }
+
+    private boolean esNombreValido(String nombreCliente) {
+        return nombreCliente.chars().filter(Character::isLetter).count() >= 4;
     }
 }
