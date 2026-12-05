@@ -12,6 +12,8 @@ import repository.ReservaRepository;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
@@ -36,5 +38,15 @@ public class ReservaServiceTest {
 
         assertEquals("El registro ha sido exitoso", resultado);
         verify(reservaRepository).save(reservaValida);
+    }
+
+    @Test
+    void shouldReturnErrorMessageWhenRoomNumberIsInvalid() {
+        Reserva resultadoInvalida = new Reserva("401", "Carlos", LocalDate.now().plusDays(1));
+
+        String resultado = reservaService.registrar(resultadoInvalida);
+
+        assertEquals("Ingrese una habitación valida", resultado);
+        verify(reservaRepository, never()).save(any());
     }
 }
