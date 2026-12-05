@@ -11,6 +11,7 @@ public class ReservaService {
     public static final String MSG_HABITACION_INVALIDA = "Ingrese una habitación valida";
     public static final String MSG_NOMBRE_INVALIDO = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
     public static final String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
+    public static final String MSG_CAMPOS_VACIOS = "Debe ingresar los datos requeridos";
 
     private final ReservaRepository reservaRepository;
 
@@ -19,6 +20,10 @@ public class ReservaService {
     }
 
     public String registrar(Reserva reserva) {
+        if (reserva.getNumeroHabitación().isBlank() || reserva.getNombreCliente().isBlank()
+        || reserva.getFechaReserva() == null) {
+            return MSG_CAMPOS_VACIOS;
+        }
         if (!reserva.getNumeroHabitación().matches("[1-3][0-9]{2}")) {
             return MSG_HABITACION_INVALIDA;
         }
